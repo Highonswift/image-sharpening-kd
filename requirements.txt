@@ -1,0 +1,15 @@
+# Image Sharpening with Knowledge Distillation
+# Python 3.8+
+
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+scikit-image>=0.21.0
+gradio>=4.0.0
+tqdm>=4.65.0
+
+# Optional: for Real-ESRGAN / extra SR models
+# realesrgan  # uncomment if using pip package
+# basicsr     # dependency for Real-ESRGAN
