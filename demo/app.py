@@ -48,11 +48,11 @@ def _preprocess(img):
 
 def _run_inference(input_image):
     if input_image is None:
-        return None, None, "Upload an image.", ""
+        return None, "Upload an image.", ""
     import numpy as np
     x = _preprocess(input_image)
     if x is None:
-        return None, None, "Invalid image.", ""
+        return None, "Invalid image.", ""
     x = x.to(_device)
     t0 = time.perf_counter()
     with torch.no_grad():

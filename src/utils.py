@@ -73,6 +73,11 @@ def compute_ssim(
     if isinstance(img2, torch.Tensor):
         img2 = img2.detach().cpu().numpy()
 
+    # Squeeze batch if present
+    if img1.ndim == 4:
+        img1 = img1.squeeze(0)
+        img2 = img2.squeeze(0)
+
     # (C, H, W) -> (H, W, C) for skimage
     if img1.ndim == 3 and img1.shape[0] in (1, 3):
         img1 = np.transpose(img1, (1, 2, 0))
@@ -81,11 +86,6 @@ def compute_ssim(
 
     if img1.ndim == 2:
         channel_axis = None
-
-    # Squeeze batch if present
-    if img1.ndim == 4:
-        img1 = img1.squeeze(0)
-        img2 = img2.squeeze(0)
 
     return float(
         ssim_skimage(

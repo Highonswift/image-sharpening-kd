@@ -11,6 +11,7 @@ from typing import List, Tuple
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 
 def _depthwise_separable_conv(
@@ -77,6 +78,8 @@ class DecoderBlock(nn.Module):
     def forward(self, x: torch.Tensor, skip: torch.Tensor | None = None) -> torch.Tensor:
         x = self.up(x)
         if skip is not None and self.skip_ch > 0:
+            if x.shape[2:] != skip.shape[2:]:
+                x = F.interpolate(x, size=skip.shape[2:], mode="bilinear", align_corners=False)
             x = torch.cat([x, skip], dim=1)
         x = self.conv1(x)
         return self.conv2(x)
